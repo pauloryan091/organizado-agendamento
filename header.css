@@ -1,0 +1,384 @@
+/* header.css - Estilos específicos para o header reutilizável */
+
+/* ========================
+   RESET DE ESTILOS MOBILE
+======================= */
+/* Remove highlight azul em dispositivos móveis ao tocar */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================
+   HEADER RESPONSIVO
+======================= */
+header {
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color, #eaeaea);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+/* Logo */
+.logo {
+    font-weight: 700;
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 1002;
+}
+
+.logo:hover {
+    color: var(--secondary-color);
+    transform: translateY(-1px);
+}
+
+.logo-icon {
+    font-size: 1.2em;
+}
+
+/* Botão de Tema */
+.theme-toggle {
+    background: none;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+    min-width: 100px;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus {
+    background: var(--primary-color);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle:active {
+    transform: translateY(0);
+}
+
+/* Navegação Desktop */
+.nav-links {
+    display: flex;
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 0.5rem clamp(0.75rem, 2vw, 1rem);
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+    white-space: nowrap;
+    position: relative;
+    font-weight: 500;
+    display: inline-block;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.nav-link:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.nav-link:active {
+    transform: translateY(0);
+}
+
+.nav-link.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 2px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* Botão do Menu Mobile */
+#menuBtn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 0.5rem;
+    z-index: 1001;
+    transition: all 0.3s ease;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    position: relative;
+}
+
+#menuBtn:hover {
+    background-color: var(--hover-bg, rgba(0, 0, 0, 0.05));
+}
+
+#menuBtn:active {
+    background-color: var(--active-bg, rgba(0, 0, 0, 0.1));
+}
+
+#menuBtn.active {
+    transform: rotate(90deg);
+}
+
+#menuBtn .menu-icon {
+    display: block;
+    line-height: 1;
+}
+
+/* Overlay para menu mobile */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.menu-overlay.show {
+    opacity: 1;
+}
+
+/* ========================
+   RESPONSIVIDADE PARA TODOS OS APARELHOS
+======================= */
+
+/* Dispositivos muito pequenos (até 360px) */
+@media (max-width: 360px) {
+    .header-content {
+        padding: 0 0.75rem;
+        gap: 0.5rem;
+    }
+    
+    .logo {
+        font-size: 1.1rem;
+    }
+    
+    .theme-toggle {
+        min-width: 80px;
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Smartphones (até 480px) */
+@media (max-width: 480px) {
+    .header-content {
+        flex-wrap: nowrap;
+    }
+    
+    .logo {
+        flex: 1;
+    }
+}
+
+/* Tablets e Smartphones maiores (até 768px) */
+@media (max-width: 768px) {
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 85%;
+        max-width: 320px;
+        height: 100vh;
+        background: var(--card-bg);
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+        padding: 90px 1.5rem 2rem;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        overflow-y: auto;
+        justify-content: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .nav-links.show {
+        right: 0;
+    }
+    
+    #menuBtn {
+        display: block;
+        order: 3;
+    }
+    
+    .theme-toggle {
+        order: 2;
+        margin-left: auto;
+        min-width: 90px;
+    }
+    
+    .nav-link {
+        padding: 1rem 1.25rem;
+        text-align: left;
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 0.25rem;
+        font-size: 1rem;
+        border: 1px solid transparent;
+    }
+    
+    .nav-link:hover,
+    .nav-link:focus {
+        background-color: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+    
+    .nav-link.active::after {
+        display: none;
+    }
+    
+    .nav-link.active {
+        background-color: rgba(var(--primary-rgb, 76, 175, 80), 0.1);
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+        font-weight: 600;
+    }
+    
+    .menu-overlay {
+        display: block;
+    }
+}
+
+/* Tablets em landscape (769px a 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .nav-links {
+        gap: 0.75rem;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 0.85rem;
+        font-size: 0.95rem;
+    }
+    
+    .header-content {
+        padding: 0 1.5rem;
+    }
+}
+
+/* Laptops pequenos (1025px a 1280px) */
+@media (min-width: 1025px) and (max-width: 1280px) {
+    .header-content {
+        padding: 0 2rem;
+    }
+    
+    .nav-links {
+        gap: 1rem;
+    }
+}
+
+/* Desktops grandes (acima de 1280px) */
+@media (min-width: 1281px) {
+    .header-content {
+        padding: 0 3rem;
+    }
+    
+    .nav-links {
+        gap: 2rem;
+    }
+}
+
+/* Ajustes para telas muito grandes */
+@media (min-width: 1600px) {
+    .header-content {
+        max-width: 1600px;
+        padding: 0 4rem;
+    }
+}
+
+/* ========================
+   ACESSIBILIDADE E ESTADOS DE FOCO
+======================= */
+.theme-toggle:focus-visible,
+.nav-link:focus-visible,
+#menuBtn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Remove outline padrão para mouse, mantém para teclado */
+.theme-toggle:focus:not(:focus-visible),
+.nav-link:focus:not(:focus-visible),
+#menuBtn:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Suporte para dark mode automático */
+@media (prefers-color-scheme: dark) {
+    .theme-toggle {
+        border-color: var(--primary-color);
+    }
+    
+    .nav-link:hover {
+        background-color: var(--primary-color);
+    }
+}
+
+/* Melhorias para touch em dispositivos iOS */
+@supports (-webkit-touch-callout: none) {
+    .nav-link,
+    .theme-toggle,
+    #menuBtn {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .nav-link {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+}
